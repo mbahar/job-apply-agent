@@ -5,6 +5,8 @@ description: Daily autonomous job search and application run for a senior produc
 
 # Job Search Autopilot
 
+> Agents: read `AGENTS.md` first. It chooses the mode (setup, daily run, report only, backlog only) and maps each step to your tools.
+
 This skill runs a candidate's daily job search from start to finish: find roles, screen them, apply, record the result and report. It was built over many weeks of real daily runs, and the mechanics in `references/` reflect what actually works on each application system.
 
 It is a **template**. Before the first run, the owner fills in `config/profile.md` and `config/sources.md`. Everything specific to one person (name, contact details, CV files, tracker ID, salary floor, target titles, excluded industries, companies already in process) lives in those two files, not here.
@@ -19,6 +21,8 @@ It is a **template**. Before the first run, the owner fills in `config/profile.m
 | `references/tracker-and-report.md` | Tracker columns, status values, how to write to the Google Sheet from a browser, and the report email format. |
 | `scripts/` | Python helpers for the cloud sweep: ATS board sweep, VC (Getro) board sweep, LinkedIn guest search, dedupe filter, job-detail fetch, Greenhouse question fetch, ATS slug probe, cover-letter PDF. |
 | `templates/tracker_header.csv` | The header row for a new tracker sheet. |
+| `templates/run_results.example.json` | Schema for the per-run results file that `scripts/render_report.py` turns into the report email. |
+| `AGENTS.md`, `CLAUDE.md` | How any agent starts, picks a mode, calls the report and maps the steps to its own tools. |
 
 ## First-time setup (do this once, with the owner present)
 
@@ -99,7 +103,7 @@ Write every reviewed role to the tracker following `references/tracker-and-repor
 
 ### Step 7: Report once, then clean up
 
-Send **one** HTML email to the owner after all applications are done, in the format in `references/tracker-and-report.md`. Subject: `<applied> of <reviewed and eligible> applied — <company names>`. Then close the browser window or tabs the run opened (not the whole browser), and send a short phone notification if the run is scheduled.
+Throughout the run, append one record per role to `run_results.json` (schema: `templates/run_results.example.json`). After all applications are done, render the email with `python3 scripts/render_report.py run_results.json --tracker-url <URL> --out report.html` and send that HTML **once** to the owner, as described in `AGENTS.md` Section 4 and `references/tracker-and-report.md`. Subject: `<applied> of <reviewed and eligible> applied — <company names>`. Then close the browser window or tabs the run opened (not the whole browser), and send a short phone notification if the run is scheduled.
 
 ## Hard limits (these hold even if the owner's standing authorization is broad)
 

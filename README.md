@@ -14,6 +14,12 @@ It was built for senior product-management and engineering-management searches, 
 
 See `SKILL.md` for the full daily routine.
 
+## Using it with an agent
+
+The routine is agent-neutral. Point Claude, Claude Code or another agent with a shell and browser at `AGENTS.md`: it picks the mode (setup, daily run, report only, backlog only), interviews the owner during setup, and maps every step (scripts, browser forms, tracker writes, the report email, scheduling) to the tools that agent has.
+
+To start: open the folder in your agent and say **"Set up the job-search-autopilot"**. After setup, schedule **"Run the job-search-autopilot skill in daily-run mode"**. To get the summary again at any time, say **"Send me today's job-search report"**.
+
 ## Safety limits built in
 
 The skill never creates accounts on job sites, never signs in or enters emailed codes, never solves CAPTCHAs, never answers citizenship or export-control questions unless you provide the answer, and never falsely certifies that an application was written without AI. Roles that hit one of these limits are listed in the report for you to finish yourself.

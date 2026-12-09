@@ -1,9 +1,9 @@
 ---
-name: job-search-autopilot
+name: job-apply-agent
 description: Daily autonomous job search and application run for a senior product or engineering-management candidate. Sweeps employer applicant-tracking boards (Greenhouse, Ashby, Lever, Workable), VC portfolio job boards and LinkedIn, screens roles against the candidate's hard filters, applies on the employer's own site with a tailored cover note, records everything in a Google Sheet tracker, and emails one summary report. Use when the user asks to run the daily job search, apply to jobs automatically, clear the application backlog, or set up a scheduled job-search routine. Read config/profile.md before doing anything.
 ---
 
-# Job Search Autopilot
+# Job Apply Agent
 
 > Agents: read `AGENTS.md` first. It chooses the mode (setup, daily run, report only, backlog only) and maps each step to your tools.
 
@@ -30,7 +30,7 @@ It is a **template**. Before the first run, the owner fills in `config/profile.m
 2. Create the Google Sheet tracker using `templates/tracker_header.csv` as row 1, and put its file ID in the profile.
 3. Upload the CV(s) as PDFs to Drive and record their file IDs in the profile.
 4. Review `config/sources.md`; delete sources that do not fit the owner's field and add employer boards they care about.
-5. Do one supervised run, then schedule it (for example, daily on weekdays) as a scheduled task whose prompt says: "Run the job-search-autopilot skill."
+5. Do one supervised run, then schedule it (for example, daily on weekdays) as a scheduled task whose prompt says: "Run the job-apply-agent skill."
 
 ## The daily run
 

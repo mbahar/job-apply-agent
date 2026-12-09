@@ -1,4 +1,4 @@
-# Job Search Autopilot (Claude skill template)
+# Job Apply Agent (Claude skill template)
 
 A Claude skill that runs a daily job search from start to finish. It searches employer job boards (Greenhouse, Ashby, Lever, Workable), VC portfolio job boards and LinkedIn; screens roles against your rules; applies on the employer's own site with a tailored cover note; records every role in a Google Sheet tracker; and emails you one report.
 
@@ -18,7 +18,7 @@ See `SKILL.md` for the full daily routine.
 
 The routine is agent-neutral. Point Claude, Claude Code or another agent with a shell and browser at `AGENTS.md`: it picks the mode (setup, daily run, report only, backlog only), interviews the owner during setup, and maps every step (scripts, browser forms, tracker writes, the report email, scheduling) to the tools that agent has.
 
-To start: open the folder in your agent and say **"Set up the job-search-autopilot"**. After setup, schedule **"Run the job-search-autopilot skill in daily-run mode"**. To get the summary again at any time, say **"Send me today's job-search report"**.
+To start: open the folder in your agent and say **"Set up the job-apply-agent"**. After setup, schedule **"Run the job-apply-agent skill in daily-run mode"**. To get the summary again at any time, say **"Send me today's job-search report"**.
 
 ## Safety limits built in
 

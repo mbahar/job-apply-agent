@@ -1,6 +1,6 @@
 """Shared settings for the job-search scripts. Edit TITLE_RE / EXCLUDE_RE / QUERIES for your own target roles."""
 import re
-UA = {'User-Agent': 'Mozilla/5.0 (job-search-autopilot)'}
+UA = {'User-Agent': 'Mozilla/5.0 (job-apply-agent)'}
 # Titles to keep (case-insensitive). Default: senior product leadership + engineering management.
 TITLE_RE = re.compile(
     r'(principal|staff|lead|group|director|head|vp|vice president|founding|chief).*(product)'

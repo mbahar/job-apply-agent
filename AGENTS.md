@@ -71,7 +71,7 @@ The routine was written with Claude's tools, but each step only needs a capabili
 | Fill and submit application forms | Claude in Chrome or the built-in browser | Playwright, or Claude in Chrome | Playwright, Selenium, browser-use or a computer-use agent |
 | Write to the tracker | Browser signed in to Google (paste into the sheet) | Same, or the Sheets API | Google Sheets API (`values.append` and `values.update`), or a signed-in browser |
 | Send the report | Gmail in the owner's browser, or the Gmail connector | Gmail API | Gmail API or SMTP from the owner's account |
-| Schedule daily runs | Scheduled tasks | cron plus `claude -p "Run the job-search-autopilot skill"` | The platform's scheduler or cron |
+| Schedule daily runs | Scheduled tasks | cron plus `claude -p "Run the job-apply-agent skill"` | The platform's scheduler or cron |
 
 Notes for non-Claude agents:
 
@@ -84,7 +84,7 @@ Notes for non-Claude agents:
 
 Use this as the scheduled prompt (works for Claude scheduled tasks, `claude -p`, or another agent's scheduler):
 
-> Run the job-search-autopilot skill in daily-run mode. Read AGENTS.md and SKILL.md first, follow config/profile.md, apply to every role that passes screening, update the tracker, and send one report email at the end. Do not ask me questions during the run; list any guesses in the report.
+> Run the job-apply-agent skill in daily-run mode. Read AGENTS.md and SKILL.md first, follow config/profile.md, apply to every role that passes screening, update the tracker, and send one report email at the end. Do not ask me questions during the run; list any guesses in the report.
 
 Suggested cadence: once a day on weekdays, outside the hours the owner's always-on machine is busy. Weekly sources in `config/sources.md` run on Mondays.
 
